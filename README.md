@@ -10,6 +10,8 @@ Dataset para un proyecto de Redes Neuronales Profundas con texturas de bloques y
 
 El split tiene 501 muestras de entrenamiento, 58 de validación y 61 de prueba.
 
+La [nota de esta iteración](ITERACION_DATASET.md) explica de dónde salen las muestras, cómo se prepararon y qué decisiones se tomaron para el VAE.
+
 El [catálogo](catalogo/) incluye los ID, las etiquetas, las particiones y el hash SHA-256 de los píxeles. La columna `image` de `nodes.jsonl` apunta a una ruta relativa a la raíz del dataset generado. El cliente y los PNG se obtienen localmente, de acuerdo con las condiciones de distribución de Mojang. [EULA de Minecraft](https://www.minecraft.net/en-us/eula) · [Directrices de uso](https://www.minecraft.net/en-us/usage-guidelines)
 
 ## Generar el dataset
