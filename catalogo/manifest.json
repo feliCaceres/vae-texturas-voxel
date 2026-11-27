@@ -1,0 +1,22 @@
+{
+  "version": "1.21.4",
+  "source": "1.21.4-con-mobs",
+  "image_mode": "RGBA",
+  "image_size": [
+    16,
+    16
+  ],
+  "source_samples": 987,
+  "samples": 620,
+  "dropped": 367,
+  "samples_by_split": {
+    "train": 501,
+    "test": 61,
+    "val": 58
+  },
+  "samples_by_type": {
+    "block_surface": 556,
+    "mob_head": 64
+  },
+  "label_policy": "canonical_source"
+}

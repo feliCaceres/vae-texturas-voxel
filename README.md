@@ -1,0 +1,29 @@
+# VAE de texturas voxel
+
+Dataset para un proyecto de Redes Neuronales Profundas con texturas de bloques y recortes frontales de mobs de Minecraft Java Edition 1.21.4. Las muestras son PNG RGBA de 16 × 16. Cada imagen única conserva las etiquetas de su bloque o mob de referencia.
+
+| Muestras | Total |
+| --- | ---: |
+| Texturas de bloques | 556 |
+| Caras de mobs | 64 |
+| **Total de texturas únicas** | **620** |
+
+El split tiene 501 muestras de entrenamiento, 58 de validación y 61 de prueba.
+
+El [catálogo](catalogo/) incluye los ID, las etiquetas, las particiones y el hash SHA-256 de los píxeles. La columna `image` de `nodes.jsonl` apunta a una ruta relativa a la raíz del dataset generado. El cliente y los PNG se obtienen localmente, de acuerdo con las condiciones de distribución de Mojang. [EULA de Minecraft](https://www.minecraft.net/en-us/eula) · [Directrices de uso](https://www.minecraft.net/en-us/usage-guidelines)
+
+## Generar el dataset
+
+Con Python 3.11 o posterior, ejecutar desde la raíz del repo:
+
+```sh
+python -m pip install -r requirements.txt
+python obtener_dataset.py --download --expanded --reserve-demo --mob-heads --out dataset/1.21.4-con-mobs
+python preparar_dataset_vae.py
+```
+
+Si ya tenés el JAR original de Java Edition 1.21.4, reemplazá `--download` por `--jar "ruta/al/1.21.4.jar"`.
+
+La salida final queda en `dataset/1.21.4-vae/`. Contiene `textures/`, `nodes.jsonl`, `node_labels.csv` y `manifest.json`. Los scripts rechazan destinos que ya existen. El [plan del dataset](PLAN_DATASET.md) documenta las reglas de extracción y deduplicación.
+
+Proyecto académico independiente. Minecraft es una marca de sus titulares. Proyecto no oficial, sin afiliación ni aprobación de Mojang o Microsoft.
