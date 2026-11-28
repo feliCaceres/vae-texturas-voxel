@@ -18,6 +18,10 @@ El [catálogo](catalogo/) incluye los ID, las etiquetas, las particiones y el ha
 
 Cada registro de `nodes.jsonl` incluye `mean_rgb`, una lista de tres valores continuos entre 0 y 255 en orden rojo, verde y azul. Para cada canal se calcula `sum(canal × alfa) / sum(alfa)` sobre los píxeles del PNG. Así, un píxel con alfa cero aporta peso cero y uno semitransparente aporta en proporción a su opacidad. Las 620 texturas tienen un promedio definido. Si una imagen futura fuera completamente transparente, el valor sería `null`. Para usar el color como condición del VAE en escala de 0 a 1, dividí los tres valores por 255.
 
+## Patrones de ladrillos y tablas
+
+En `nodes.jsonl`, cada textura tiene dos booleanos en `properties`. `is_brick` identifica 16 caras de ladrillos con juntas en hiladas, incluidas las variantes agrietadas y con musgo. Las cuatro variantes cinceladas y los ladrillos de prismarina tienen otros motivos en la cara elegida y quedan con valor `false`. `is_planks` identifica las 12 texturas de la familia de tablas, incluida la de bambú. Las puertas y trampillas de esas maderas quedan con valor `false`. Los casos positivos figuran también en `labels` y en `node_labels.csv` como `is_brick=true` o `is_planks=true`.
+
 ## Generar el dataset
 
 Con Python 3.11 o posterior, ejecutar desde la raíz del repo:

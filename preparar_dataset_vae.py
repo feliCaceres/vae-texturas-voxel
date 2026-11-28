@@ -68,6 +68,15 @@ def export(source, destination):
         representative = min(group, key=canonical_rank)
         sample = {key: value for key, value in representative.items()
                   if key not in {"neighbors", "relation_labels"}}
+        block_id = sample["id"]
+        # Las variantes cinceladas y la prismarina muestran motivos decorativos.
+        patterns = {
+            "is_brick": (block_id == "bricks" or block_id.endswith("_bricks"))
+                        and not block_id.startswith("chiseled_") and block_id != "prismarine_bricks",
+            "is_planks": sample["properties"].get("family") == "planks",
+        }
+        sample["properties"] = {**sample["properties"], **patterns}
+        sample["labels"] = sorted(sample["labels"] + [f"{key}=true" for key, present in patterns.items() if present])
         sample["mean_rgb"] = color
         samples.append(sample)
         shutil.copyfile(source / file, destination / file)
