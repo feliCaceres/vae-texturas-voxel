@@ -13,6 +13,19 @@ from PIL import Image
 from obtener_dataset import VERSION, write_csv
 
 
+def mean_rgb(image):
+    """Promedia cada canal RGB de 8 bits según la opacidad del píxel."""
+    red = green = blue = opacity = 0
+    for r, g, b, a in image.get_flattened_data():
+        red += r * a
+        green += g * a
+        blue += b * a
+        opacity += a
+    if opacity == 0:
+        return None
+    return [red / opacity, green / opacity, blue / opacity]
+
+
 def canonical_rank(sample):
     node_id = sample["id"]
     mob = sample["properties"].get("mob")
@@ -50,10 +63,12 @@ def export(source, destination):
             if (image.mode != "RGBA" or image.size != (16, 16)
                     or hashlib.sha256(image.tobytes()).hexdigest() != digest):
                 raise ValueError(f"El formato o los píxeles no coinciden: {file}")
+            color = mean_rgb(image)
 
         representative = min(group, key=canonical_rank)
         sample = {key: value for key, value in representative.items()
                   if key not in {"neighbors", "relation_labels"}}
+        sample["mean_rgb"] = color
         samples.append(sample)
         shutil.copyfile(source / file, destination / file)
 

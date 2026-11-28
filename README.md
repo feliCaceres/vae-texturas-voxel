@@ -14,6 +14,10 @@ La [nota de esta iteración](ITERACION_DATASET.md) explica de dónde salen las m
 
 El [catálogo](catalogo/) incluye los ID, las etiquetas, las particiones y el hash SHA-256 de los píxeles. La columna `image` de `nodes.jsonl` apunta a una ruta relativa a la raíz del dataset generado. El cliente y los PNG se obtienen localmente, de acuerdo con las condiciones de distribución de Mojang. [EULA de Minecraft](https://www.minecraft.net/en-us/eula) · [Directrices de uso](https://www.minecraft.net/en-us/usage-guidelines)
 
+## Color medio por textura
+
+Cada registro de `nodes.jsonl` incluye `mean_rgb`, una lista de tres valores continuos entre 0 y 255 en orden rojo, verde y azul. Para cada canal se calcula `sum(canal × alfa) / sum(alfa)` sobre los píxeles del PNG. Así, un píxel con alfa cero aporta peso cero y uno semitransparente aporta en proporción a su opacidad. Las 620 texturas tienen un promedio definido. Si una imagen futura fuera completamente transparente, el valor sería `null`. Para usar el color como condición del VAE en escala de 0 a 1, dividí los tres valores por 255.
+
 ## Generar el dataset
 
 Con Python 3.11 o posterior, ejecutar desde la raíz del repo:
