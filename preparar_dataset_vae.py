@@ -13,6 +13,19 @@ from PIL import Image
 from obtener_dataset import VERSION, write_csv
 
 
+# Selección visual de las caras de bloque en el catálogo de Java 1.21.4.
+# Se identifica el PNG concreto para distinguir el frente de los laterales.
+CENTRAL_FACE_ASSETS = {
+    f"assets/minecraft/textures/block/{name}.png" for name in (
+        "carved_pumpkin", "jack_o_lantern",
+        "crafter_north", "dispenser_front", "dropper_front", "observer_front",
+        "chiseled_deepslate", "chiseled_nether_bricks", "chiseled_polished_blackstone",
+        "chiseled_resin_bricks", "chiseled_sandstone",
+        "spawner", "trial_spawner_side_active", "vault_front_on",
+    )
+}
+
+
 def mean_rgb(image):
     """Promedia cada canal RGB de 8 bits según la opacidad del píxel."""
     red = green = blue = opacity = 0
@@ -71,6 +84,7 @@ def export(source, destination):
         block_id = sample["id"]
         # Las variantes cinceladas y la prismarina muestran motivos decorativos.
         patterns = {
+            "is_head": sample["properties"]["sample_type"] == "mob_head" or sample["asset"] in CENTRAL_FACE_ASSETS,
             "is_brick": (block_id == "bricks" or block_id.endswith("_bricks"))
                         and not block_id.startswith("chiseled_") and block_id != "prismarine_bricks",
             "is_planks": sample["properties"].get("family") == "planks",

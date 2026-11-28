@@ -27,7 +27,7 @@ Los tags con prefijo `tag=` vienen de los archivos oficiales del juego. Por ejem
 
 | Atributo | Cómo se obtuvo |
 | --- | --- |
-| Cabeza | Los 64 recortes frontales de mobs se incorporaron como muestras de 16 × 16 con `part=head`, `sample_type=mob_head` y la especie. La procedencia del recorte permite derivar `is_head`. |
+| Cabeza | `is_head` identifica 78 texturas: los 64 recortes frontales de mobs y 14 bloques con un rostro central reconocible. Revisamos las 556 superficies de bloques a la resolución que recibe el VAE. Incluimos rostros tallados y mecánicos. La calabaza común, la arena de almas con varias caras dispersas y la arenisca roja cincelada con la figura entera del Wither quedaron fuera. La selección se guarda por textura de origen para distinguir el frente de un bloque de sus otros lados. |
 | Corteza | En los troncos y tallos reconocidos, el prefijo `stripped_` determina `finish=stripped`. Hay 9 pares con versión natural y pelada. Los tallos carmesí y distorsionado aportan otras 2 versiones peladas, porque sus texturas naturales son animadas y quedaron fuera de la extracción. En las demás familias este atributo no aplica. |
 | Mena | El recolector descompone los IDs de 18 menas. Por ejemplo, de `deepslate_diamond_ore` obtiene `family=ore`, `mineral=diamond` y `substrate=deepslate`. |
 | Tablas | `is_planks` se deriva de la familia de tablas reconocida por ID. Las 12 texturas positivas coinciden con el tag oficial `tag=planks`. |
