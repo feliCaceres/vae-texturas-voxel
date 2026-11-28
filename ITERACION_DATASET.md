@@ -19,7 +19,19 @@ Después incorporamos 67 recortes frontales de 36 tipos de mobs. Los rectángulo
 
 Todas las muestras finales son **PNG RGBA de 16 × 16**. El canal alfa conserva los huecos de las hojas y la transparencia parcial del vidrio teñido.
 
-Las etiquetas vienen de dos lugares. Los tags del juego se guardan con el prefijo `tag=`, por ejemplo `tag=planks` o `tag=mineable/pickaxe`. El recolector agrega propiedades con reglas explícitas para familias donde podemos asignarlas, como `family=ore`, `mineral=diamond`, `substrate=deepslate` y `color=blue`. Las caras llevan `sample_type=mob_head`, `part=head` y el tipo de mob. Un atributo curado ausente representa un valor desconocido para esa muestra. [Catálogo por muestra](catalogo/nodes.jsonl) · [Tabla de etiquetas](catalogo/node_labels.csv)
+## Cómo se etiquetaron las texturas
+
+Los tags con prefijo `tag=` vienen de los archivos oficiales del juego. Por ejemplo, Minecraft incluye al roble en tablas (`tag=planks`) y a la piedra entre los bloques que se minan con pico (`tag=mineable/pickaxe`). Para el VAE también definimos atributos que describen la imagen que recibe el modelo. [Catálogo por muestra](catalogo/nodes.jsonl) · [Tabla de etiquetas](catalogo/node_labels.csv)
+
+**Para el patrón de ladrillos usé una selección manual.** La revisión visual abarcó las 21 texturas únicas cuyo ID contiene `brick`. El criterio fue que en la cara de 16 × 16 se vieran juntas entre ladrillos dispuestos en hileras. Así quedaron **16 positivas** para `is_brick`, incluidas las variantes agrietadas y con musgo. Las cuatro variantes cinceladas y `prismarine_bricks` quedaron con valor `false` por el motivo que muestran en esa cara. El preparador reproduce esta selección por ID cada vez que se regenera el catálogo. [Regla de exportación](preparar_dataset_vae.py)
+
+| Atributo | Cómo se obtuvo |
+| --- | --- |
+| Cabeza | Los 64 recortes frontales de mobs se incorporaron como muestras de 16 × 16 con `part=head`, `sample_type=mob_head` y la especie. La procedencia del recorte permite derivar `is_head`. |
+| Corteza | En los troncos y tallos reconocidos, el prefijo `stripped_` determina `finish=stripped`. Hay 9 pares con versión natural y pelada. Los tallos carmesí y distorsionado aportan otras 2 versiones peladas, porque sus texturas naturales son animadas y quedaron fuera de la extracción. En las demás familias este atributo no aplica. |
+| Mena | El recolector descompone los IDs de 18 menas. Por ejemplo, de `deepslate_diamond_ore` obtiene `family=ore`, `mineral=diamond` y `substrate=deepslate`. |
+| Tablas | `is_planks` se deriva de la familia de tablas reconocida por ID. Las 12 texturas positivas coinciden con el tag oficial `tag=planks`. |
+| Color medio | Para las 620 muestras se calcula `mean_rgb` a partir del PNG. Cada canal es el promedio de sus valores de 0 a 255, ponderado por la opacidad de cada píxel. El relleno transparente de una cabeza aporta peso cero. La etiqueta de tinte, como `color=blue`, se obtiene por separado del nombre de la variante en las familias cubiertas. |
 
 ## Cuidados al preparar los datos
 
